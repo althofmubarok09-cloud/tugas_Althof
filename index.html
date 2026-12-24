@@ -1,0 +1,327 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TOKO CAMERA | Padang Studio</title>
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f8f9fa;
+        }
+
+        .hero {
+            padding: 70px 0;
+        }
+
+        .hero img {
+            width: 100%;
+            border-radius: 15px;
+        }
+
+        .card {
+            border: none;
+            border-radius: 12px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.1);
+            transition: 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+        }
+
+        .produk-title {
+            color: #0d6efd;
+            font-weight: bold;
+        }
+
+        footer {
+            margin-top: 50px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+        <div class="container">
+
+            <a class="navbar-brand fw-bold" href="#">
+                Padang Studio
+            </a>
+
+            <button class="navbar-toggler"
+                type="button"
+                data-bs-toggle="collapse"
+                data-bs-target="#menu">
+
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="menu">
+                <ul class="navbar-nav ms-auto">
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="#">Beranda</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="#about">About</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="#produk">Produk</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="#kontak">Kontak</a>
+                    </li>
+
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+
+    <!-- HERO / BERANDA -->
+    <section class="container hero">
+        <div class="row align-items-center">
+
+            <div class="col-md-6">
+                <h1 class="display-5 fw-bold">
+                    TOKO CAMERA
+                </h1>
+
+                <p class="lead">
+                    Selamat datang di toko camera.
+                    Temukan kamera berkualitas untuk kebutuhan
+                    fotografi dan videografi Anda.
+                </p>
+
+                <a href="#produk" class="btn btn-primary">
+                    Mulai Belanja
+                </a>
+            </div>
+
+            <div class="col-md-6 mt-4 mt-md-0">
+                <img src="DSLR_Cameras.avif" alt="Kamera DSLR">
+            </div>
+
+        </div>
+    </section>
+
+
+    <!-- ABOUT -->
+    <section class="container py-5" id="about">
+
+        <h2 class="text-center fw-bold mb-4">
+            About Me
+        </h2>
+
+        <div class="row align-items-center">
+
+            <div class="col-md-5">
+                <img src="Kamera-digital2.jpg"
+                     class="img-fluid rounded"
+                     alt="Foto Althof">
+            </div>
+
+            <div class="col-md-7 mt-3 mt-md-0">
+
+                <h3>Althof Mubarok</h3>
+
+                <p class="text-muted">
+                    Menyediakan kamera berkualitas untuk kebutuhan
+                    fotografi, videografi, pembuatan konten,
+                    maupun koleksi pribadi.
+                </p>
+
+                <p>
+                    <b>Profesi:</b> Camera Seller
+                </p>
+
+                <p>
+                    <b>Minat:</b> Photography & Technology
+                </p>
+
+                <a href="#kontak" class="btn btn-dark">
+                    Hubungi Saya
+                </a>
+
+            </div>
+
+        </div>
+    </section>
+
+
+    <!-- DAFTAR PRODUK -->
+    <section class="container py-5" id="produk">
+
+        <h2 class="text-center fw-bold mb-4">
+            Daftar Produk Kamera
+        </h2>
+
+        <p class="text-center text-muted mb-4">
+            Pilih kamera yang Anda inginkan dan pesan sekarang.
+        </p>
+
+        <div class="row g-4" id="daftar-produk">
+
+            <div class="col-12 text-center">
+                <p>Memuat produk...</p>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- KONTAK -->
+    <footer class="bg-dark text-light text-center p-4" id="kontak">
+
+        <h5 class="fw-bold">
+            TOKO CAMERA
+        </h5>
+
+        <p>
+            Website Penjualan Kamera
+        </p>
+
+        <a href="#" class="text-light mx-2">
+            Beranda
+        </a>
+
+        <a href="#about" class="text-light mx-2">
+            About
+        </a>
+
+        <a href="#produk" class="text-light mx-2">
+            Produk
+        </a>
+
+        <hr>
+
+        <p class="mb-0">
+            &copy; 2026 TOKO CAMERA | Althof Mubarok
+        </p>
+
+    </footer>
+
+
+    <!-- BOOTSTRAP JAVASCRIPT -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"></script>
+
+
+    <!-- JAVASCRIPT UNTUK MENAMPILKAN PRODUK -->
+    <script>
+
+        const nomerWa = "628226930573";
+
+        fetch("api_produk.php")
+
+            .then((response) => {
+
+                if (!response.ok) {
+                    throw new Error("Gagal mengambil data produk");
+                }
+
+                return response.json();
+
+            })
+
+            .then((data) => {
+
+                let produkHTML = "";
+
+                if (data.length === 0) {
+
+                    produkHTML = `
+                        <div class="col-12 text-center">
+                            <p>Belum ada produk tersedia.</p>
+                        </div>
+                    `;
+
+                } else {
+
+                    data.forEach((althof) => {
+
+                        const pesan =
+                            `Halo, saya ingin membeli produk Anda:\n\n` +
+                            `Nama produk: ${althof.nama}\n` +
+                            `Harga: Rp ${Number(althof.harga).toLocaleString("id-ID")}\n\n` +
+                            `Apakah produk ini masih tersedia?`;
+
+                        const linkWA =
+                            `https://wa.me/${nomerWa}?text=${encodeURIComponent(pesan)}`;
+
+                        produkHTML += `
+
+                            <div class="col-md-4">
+
+                                <div class="card text-center h-100">
+
+                                    <div class="card-body">
+
+                                        <h5 class="fw-bold">
+                                            ${althof.nama}
+                                        </h5>
+
+                                        <p class="text-muted">
+                                            ${althof.deskripsi}
+                                        </p>
+
+                                        <h5 class="produk-title">
+                                            Rp ${Number(althof.harga).toLocaleString("id-ID")}
+                                        </h5>
+
+                                        <a href="${linkWA}"
+                                           target="_blank"
+                                           rel="noopener noreferrer"
+                                           class="btn btn-success w-100 mt-3">
+
+                                            Pesan Sekarang
+
+                                        </a>
+
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+                        `;
+
+                    });
+
+                }
+
+                document.getElementById("daftar-produk").innerHTML =
+                    produkHTML;
+
+            })
+
+            .catch((error) => {
+
+                console.error("Gagal mengambil data:", error);
+
+                document.getElementById("daftar-produk").innerHTML = `
+                    <div class="col-12 text-center">
+                        <p class="text-danger">
+                            Gagal memuat produk.
+                            Silakan periksa koneksi database.
+                        </p>
+                    </div>
+                `;
+
+            });
+
+    </script>
+
+</body>
+</html>
